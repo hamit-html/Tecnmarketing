@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Techn'Marketing</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #2e2b2b, #826b7a);
+      color: rgb(255, 0, 0);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: var(--mouse-y, 50%);
+      left: var(--mouse-x, 50%);
+      transform: translate(-50%, -50%);
+      width: 1000px;
+      height: 1000px;
+      background: radial-gradient(circle,
+        rgba(255, 0, 0, 0.3) 0%,
+        rgba(255, 0, 0, 0.2) 40%,
+        rgba(255, 0, 0, 0.1) 70%,
+        transparent 80%);
+      pointer-events: none;
+      filter: blur(150px);
+      z-index: 0;
+      transition: top 0.1s ease, left 0.1s ease;
+    }
+
+    section, header, footer {
+      background-color: transparent;
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: transparent;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      color: white;
+    }
+
+    header .container {
+      padding: 7px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: bold;
+      background: linear-gradient(to right, #2563eb, #aa98c9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 64px;
+       background: rgba(0, 0, 0, 0.8);
+      border-radius: 12px;
+      padding: 16px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      visibility: hidden;
+      min-width: 180px;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    nav.open {
+      display: flex;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    nav a {
+      margin: 8px 0;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #25eb43;
+    }
+
+    .btn-work {
+      background-color: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .btn-work:hover {
+      background-color: #1e40af;
+    }
+
+    .menu-icon {
+      display: block;
+      font-size: 44px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .menu-icon:focus {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      height: 40px;
+      width: auto;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    @media (min-width: 768px) {
+      nav {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        background: transparent;
+        box-shadow: none;
+        padding: 0;
+        opacity: 1 !important;
+        visibility: visible !important;
+        min-width: auto;
+      }
+      nav a {
+        margin: 0 24px 0 0;
+      }
+      .btn-work {
+        margin: 0 0 0 24px;
+      }
+      .menu-icon {
+        display: none;
+      }
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 20px;
+      color: white;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: var(--mouse-y, 50%);
+      left: var(--mouse-x, 50%);
+      transform: translate(-50%, -50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle,
+        rgba(209, 61, 61, 0.4) 0%,
+        rgba(107, 63, 63, 0.3) 30%,
+        rgba(255, 0, 0, 1) 70%,
+        transparent 80%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(150px);
+      transition: top 0.1s ease, left 0.1s ease;
+    }
+
+    .hero-content.container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(to right, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #e5e7eb;
+      max-width: 700px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-buttons {
+        flex-direction: row;
+      }
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 32px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #111827;
+    }
+
+.scroll-down {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+  z-index: 3;
+}
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+    /* ===== SERVICES SECTION ===== */
+    section {
+      padding: 80px 0;
+    }
+    h2 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #e6e7e8;
+    }
+    .subtext {
+      font-size: 18px;
+      color: #ffffff;
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      text-align: center;
+    }
+    .card:hover {
+      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+    }
+    .card-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom right, #3b82f6, #b74040);
+      color: white;
+      font-size: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      transition: transform 0.3s;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .card:hover .card-icon {
+      transform: scale(1.1);
+    }
+    .card h3 {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: #4b5563;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      margin: 48px auto 0 auto;
+      background-color: #2563eb;
+      color: white;
+      padding: 16px 32px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background-color 0.3s ease-in-out;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #1e40af;
+    }
+/* ===== PORTFOLIO SECTION ===== */
+.text-center {
+  text-align: center;
+}
+.grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+.grid .card:hover img {
+  transform: scale(1.05);
+}
+.card .content {
+  padding: 24px;
+}
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 9999px;
+  margin-right: 8px;
+  margin-top: 8px;
+  user-select: none;
+}
+.team {
+  background: white;
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+.team img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+.team h3 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #111827;
+}
+.team p {
+  font-size: 18px;
+  color: #4b5563;
+  margin-bottom: 32px;
+}
+.btn-blue {
+  background-color: #2563eb;
+  color: white;
+}
+.btn-blue:hover {
+  background-color: #1e40af;
+}
+.btn-outline {
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  background-color: transparent;
+}
+.btn-outline:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* ===== CONTACT SECTION ===== */
+#contact {
+  max-width: 1200px;
+  margin: 120px auto 80px; /* Increased space above contact section */
+  padding: 0 20px 80px;
+}
+#contact .section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+#contact .badge {
+  background: transparent;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+#contact h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+#contact p {
+  max-width: 700px;
+  margin: 0 auto 32px;
+  color: #292929;
+  font-size: 18px;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* exactly 4 columns */
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.card.contact-card {
+  cursor: default;
+}
+.icon-box {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background-color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  color: white;
+  font-size: 28px;
+  transition: background-color 0.3s;
+}
+.card:hover .icon-box {
+  background-color: #ced2da;
+}
+.icon-box img {
+  width: 32px;
+  height: 32px;
+}
+.card h3 {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #1e1e1f;
+}
+.card a, .card p {
+  color: #1e1e1f;
+  text-decoration: none;
+  font-size: 14px;
+  word-wrap: break-word;
+}
+.contact-box {
+  max-width: 700px; /* Smaller box */
+  padding: 20px;    /* Slightly reduced padding */
+  margin: 0 auto 40px;
+  border-radius: 12px;
+  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  background-color: #1e1e1f;
+  color: #d1d5db;
+}
+@media (max-width: 768px) {
+  .contact-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+.contact-box h3 {
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.contact-box p {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+.contact-box ul {
+  list-style: none;
+  padding-left: 0;
+  color: #1e1e1f;
+}
+.contact-box ul li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+.contact-box ul li i {
+  margin-right: 8px;
+  font-size: 16px;
+  height: 16px;
+}
+
+/* Prevent email from wrapping and breaking into multiple lines */
+.grid-4 a:nth-child(1) p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-4 {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.grid-4.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+    /* ===== FOOTER SECTION ===== */
+    footer {
+      background-color: #111827;
+      padding: 64px 20px;
+      color: white;
+    }
+    footer .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    footer .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    footer h4 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+
+  </style>
+</head>
+<body>
+<!-- WELCOME POPUP -->
+<div id="welcome-message" style="
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #90b6c4;
+  color: #f9f9f9;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(189, 187, 187, 0.2);
+  max-width: 300px;
+  display: none;
+  z-index: 9999;
+">
+  <strong style="font-size: 1.1rem;">👋 Hello Mister/Miss!</strong>
+  <p style="margin-top: 8px;">
+    For more information, <a id="whatsapp-link" href="https://wa.me/355683973112" target="_blank" style="color: #2563eb; text-decoration: underline;">text us on WhatsApp</a>.
+  </p>
+</div>
+
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const msg = document.getElementById('welcome-message');
+      msg.style.display = 'block';
+    }, 2500); // 2.5 seconds after load
+  });
+</script>
+
+  <!-- HEADER -->
+ <header>
+  <div class="container">
+    <div class="nav-left">
+      <a href="https://www.instagram.com/technmarketing1/" target="_blank" rel="noopener noreferrer">
+  <img src="https://i.imgur.com/Pui1aHz.png" alt="Techn'Marketing Logo" class="logo" />
+</a>
+
+      <div>
+        <span class="brand">Techn'Marketing</span>
+        <small style="font-size: 12px; color: #6b7280; display: block;">Grow   Convert  Succed</small>
+      </div>
+    </div>
+
+   
+
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#portfolio" class="btn-work">Our Work</a>
+    </nav>
+    <div class="menu-icon">
+      <i class="ri-menu-line"></i>
+    </div>
+  </div>
+</header>
+
+
+
+  <meta name="description" content="Techn'Marketing - Your creative digital partner for branding, social media, and web development.">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<meta property="og:title" content="Techn'Marketing">
+<meta property="og:description" content="Creative digital marketing agency focused on design, content, and growth.">
+<meta property="og:image" content="logo.png">
+
+  <!-- HERO SECTION -->
+<section class="hero">
+  <div class="parallax-layer layer-1"></div>
+  <div class="parallax-layer layer-2"></div>
+  <div class="hero-content container">
+    <div class="badge">
+      <i class="ri-rocket-line"></i> Your Creative Digital Partner
+    </div>
+    <h1>Welcome to <span>Techn'Marketing</span></h1>
+    <p>
+      We bring your business to life through powerful design, marketing strategies, and digital innovation.
+      Whether you're starting from scratch or want to grow your brand online, we help you build a strong presence that drives results.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-primary"><i class="ri-phone-line"></i> Get Started Today</button>
+      <a href="#contact" class="btn-secondary">
+        <i class="ri-play-circle-line"></i> View Our Work
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.ripple').forEach(button => {
+    button.addEventListener('click', function(e) {
+      // Create the ripple span
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple-effect');
+
+      // Get the position of click relative to button
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = ripple.style.height = size + 'px';
+
+      // Position the ripple at the click
+      ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+
+      // Append and remove after animation
+      this.appendChild(ripple);
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    });
+  });
+</script>
+<script>
+const hero = document.querySelector('.hero');
+const layer1 = document.querySelector('.layer-1');
+const layer2 = document.querySelector('.layer-2');
+
+hero.addEventListener('mousemove', (e) => {
+  const rect = hero.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const cx = rect.width / 2;
+  const cy = rect.height / 2;
+
+  const offsetX = (x - cx) / 10;  // doubled movement
+  const offsetY = (y - cy) / 10;
+
+  hero.style.setProperty('--mouse-x', `${x}px`);
+  hero.style.setProperty('--mouse-y', `${y}px`);
+
+  layer1.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(1.1)`;
+  layer2.style.transform = `translate(${offsetX * 1.8}px, ${offsetY * 1.8}px) scale(1.2)`;
+});
+
+</script>
+
+
+  <!-- SERVICES -->
+ <section id="services">
+  <div class="container">
+    <div class="badge">
+      <i class="ri-briefcase-line" style="margin-right: 8px;"></i>What We Do
+    </div>
+    <h2>Our Services</h2>
+    <p class="subtext">
+      We specialize in combining creativity with technology to grow your business. We turn followers into customers and visitors into clients.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">
+          <img src="https://img.favpng.com/9/15/4/computer-icons-image-clip-art-social-group-portable-network-graphics-png-favpng-4Dcq2EGkTuM9BtF0SWf1uWwLa.jpg" alt="Social Media" />
+        </div>
+        <h3>Social Media Management</h3>
+        <p>Complete social media strategy, content creation, and community management for all platforms.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <img src="https://cdn2.iconfinder.com/data/icons/scenarium-silver-vol-2/128/003_brand_branding_style_mockup_design_identity-1024.png" alt="Logo Design" />
+        </div>
+        <h3>Logo & Brand Identity Design</h3>
+        <p>Professional logo design and complete brand identity that represents your business values.</p>
+      </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://img.icons8.com/color/60/000000/video-editing.png" alt="Video Editing"></div>
+          <h3>Video Editing & Reels</h3>
+          <p>Engaging TikTok and Instagram reels, professional video editing and post-production.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://cdn-icons-png.flaticon.com/512/3804/3804009.png" alt="Motion Graphics"></div>
+          <h3>Motion Graphics & Promotional Videos</h3>
+          <p>Eye-catching motion graphics and promotional videos that convert viewers into customers.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://img.icons8.com/color/60/000000/facebook-new.png" alt="Facebook & Instagram Ads"></div>
+          <h3>Facebook & Instagram Ads</h3>
+          <p>Data-driven Meta Ads campaigns that maximize your ROI and reach your target audience.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://www.kindpng.com/picc/m/708-7089476_email-icon-responsive-email-templates-icon-hd-png.png" alt="Digital Marketing Strategy"></div>
+
+          <h3>Digital Marketing Strategy</h3>
+          <p>Comprehensive digital marketing consulting and strategy development for business growth.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://img.icons8.com/color/60/000000/content.png" alt="Content Creation"></div>
+          <h3>Content Creation & Visual Campaigns</h3>
+          <p>High-quality content creation and visual campaigns that engage your audience.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://img.icons8.com/color/60/000000/web-design.png" alt="Web Design & Development"></div>
+          <h3>Web Design & Development</h3>
+          <p>Modern, responsive websites built with HTML, CSS, and JavaScript for optimal performance.</p>
+        </div>
+        <div class="card">
+  <div class="card-icon"><img src="https://th.bing.com/th/id/OIP.ZQflx6xgkZvtpn_TDzdWBgHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Software Expertise"></div>
+          <h3>Creative Software Expertise</h3>
+          <p>Professional work with Canva, Photoshop, Premiere Pro, After Effects, and more.</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn">Get Custom Quote</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+  <div class="section-title">
+    <div class="badge">
+      <span class="icon-bg">
+        <i class="fa fa-phone" aria-hidden="true"></i>
+      </span>
+      <h2>Ready to Grow Your Business?</h2>
+      <p>
+        Get in touch with us today and let's discuss how we can help transform your digital presence.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <a href="mailto:technmarketing@gmail.com" class="card" style="text-decoration: none; color: inherit;">
+      <div class="icon-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email Icon" />
+      </div>
+      <h3>Email</h3>
+      <p>technmarketing@gmail.com</p>
+    </a>
+
+    <a href="tel:+355693973112" class="card" style="text-decoration: none; color: inherit;">
+      <div class="icon-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/455/455705.png" alt="Phone Icon" />
+      </div>
+      <h3>Phone/WhatsApp</h3>
+      <p>+355 69 397 3112</p>
+    </a>
+
+    <!-- For location, since it's not a link, you can either leave it as a div or wrap in a Google Maps link -->
+    <a href="https://goo.gl/maps/X6hMriD19x8CTfHb7" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration: none; color: inherit;">
+      <div class="icon-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Location Icon" />
+      </div>
+      <p>Durrës &amp; Tirana, Albania</p>
+    </a>
+
+    <a href="https://www.instagram.com/technmarketing1/" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration: none; color: inherit;">
+      <div class="icon-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram Icon" />
+      </div>
+      <h3>Instagram</h3>
+      <p>@technmarketing1</p>
+    </a>
+  </div>
+</section>
+  <script>
+    
+
+    // Optional: Toggle nav on mobile (basic)
+    const menuIcon = document.querySelector('.menu-icon');
+    const nav = document.querySelector('nav');
+
+    menuIcon?.addEventListener('click', () => {
+      if (nav.style.display === 'flex') {
+        nav.style.display = 'none';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.background = 'white';
+        nav.style.position = 'absolute';
+        nav.style.top = '64px';
+        nav.style.right = '24px';
+        nav.style.padding = '16px';
+        nav.style.borderRadius = '12px';
+        nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        nav.style.zIndex = '20';
+      }
+    });
+    const menuIcon = document.querySelector('.menu-icon');
+const nav = document.querySelector('nav');
+
+menuIcon?.addEventListener('click', () => {
+  nav.classList.toggle('open');
+});
+
+  </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const grid = document.querySelector('.grid-4');
+
+    function checkVisibility() {
+      const rect = grid.getBoundingClientRect();
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      // Trigger when top of grid is within viewport plus some offset
+      if (rect.top < windowHeight - 100) {
+        grid.classList.add('visible');
+        // Remove event listener after visible
+        window.removeEventListener('scroll', checkVisibility);
+      }
+    }
+
+    // Initial check in case already visible
+    checkVisibility();
+
+    window.addEventListener('scroll', checkVisibility);
+  });
+</script>
+
+<section id="portfolio">
+    <div class="container text-center">
+      <div class="badge"><i class="ri-camera-line" style="margin-right: 8px;"></i>Our Work</div>
+      <h2>See What We've Done</h2>
+      <p class="subtext">
+        Take a look at some of our recent projects and see how we've helped businesses grow their digital presence and achieve their goals.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <img src="https://i.pinimg.com/736x/d4/9d/d3/d49dd3304063fee91b65fab9ac9e3372.jpg" alt="Social Media Design Project" />
+          <div class="content">
+            <h3>Social Media Campaign</h3>
+            <p>Complete Instagram and Facebook campaign for a tech startup, resulting in 300% engagement increase.</p>
+            <span class="tag" style="background:#dbeafe; color:#1e40af">Social Media</span>
+            <span class="tag" style="background:#ede9fe; color:#7c3aed">Design</span>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://i.imgur.com/Pui1aHz.png" alt="Brand Identity Project" />
+          <div class="content">
+            <h3>Brand Identity Design</h3>
+            <p>Complete rebrand for a local restaurant, including logo, menu design, and marketing materials.</p>
+            <span class="tag" style="background:#dcfce7; color:#166534">Branding</span>
+            <span class="tag" style="background:#dbeafe; color:#1e40af">Logo Design</span>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://i.pinimg.com/736x/41/2a/28/412a28a4d9458044b84a2865460d41c9.jpg" alt="Website Development Project" />
+          <div class="content">
+            <h3>E-commerce Website</h3>
+            <p>Modern, responsive e-commerce platform with custom features and seamless user experience.</p>
+            <span class="tag" style="background:#fee2e2; color:#991b1b">Web Development</span>
+            <span class="tag" style="background:#fce7f3; color:#9d174d">E-commerce</span>
+          </div>
+        </div>
+      </div>
+
+    <div class="team">
+  <h3>Meet Our Creative Team</h3>
+  <p>
+      Our passionate team of designers, developers, and marketing experts work together to bring your vision to life. We're young, innovative, and dedicated to your success.<br><br>
+    Tap <strong>“View Full Portfolio”</strong> to explore all our creative work uploaded on our official Instagram page.
+  </p>
+
+  <!-- Button now links to Instagram -->
+  <a href="https://www.instagram.com/technmarketing1/" target="_blank" rel="noopener noreferrer">
+    <button class="btn btn-blue">View Full Portfolio</button>
+  </a>
+
+  <button class="btn btn-outline" style="margin-left: 12px;">Schedule Consultation</button>
+</div>
+
+
+  <!-- CONTACT & FORM -->
+<div class="container">
+  <div class="footer-content">
+    <h2 class="footer-title">Techn'Marketing</h2>
+    <p class="footer-description">
+    </p>
+    <div class="socials">
+      <a href="https://instagram.com/technmarketing" target="_blank" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+      <a href="https://facebook.com/technmarketing" target="_blank" aria-label="Facebook"><i class="ri-facebook-line"></i></a>
+      <a href="mailto:technmarketing@gmail.com" aria-label="Email"><i class="ri-mail-line"></i></a>
+      <a href="https://linkedin.com/company/technmarketing" target="_blank" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="grid">
+        <div>
+          <h2 style="font-size: 24px; background: linear-gradient(to right, #60a5fa, #a60a5f); -webkit-background-clip: text; color: transparent;">Techn'Marketing</h2>
+          <p style="color: #d1d5db; margin: 16px 0;">
+            Your creative digital partner for powerful design, marketing strategies, and digital innovation.
+          </p>
+          <div class="socials">
+            <a href="https://instagram.com/technmarketing" target="_blank"><i class="ri-instagram-line"></i></a>
+            <a href="https://facebook.com/technmarketing" target="_blank"><i class="ri-facebook-line"></i></a>
+            <a href="mailto:technmarketing@gmail.com"><i class="ri-mail-line"></i></a>
+            <a href="https://linkedin.com/company/technmarketing" target="_blank"><i class="ri-linkedin-line"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#services">Social Media Management</a></li>
+            <li><a href="#services">Logo & Brand Design</a></li>
+            <li><a href="#services">Video Editing</a></li>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">Digital Marketing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#why-us">About Us</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Info</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 12px;"><i class="ri-mail-line" style="color: #60a5fa; margin-right: 8px;"></i>technmarketing@gmail.com</li>
+            <li style="margin-bottom: 12px;"><i class="ri-phone-line" style="color: #60a5fa; margin-right: 8px;"></i>+355 68 397 3112</li>
+            <li><i class="ri-map-pin-line" style="color: #60a5fa; margin-right: 8px;"></i>Durrës & Tirana, Albania</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="color: #9ca3af;">© 2024 Techn'Marketing. All rights reserved.</p>
+        <div>
+          <a href="#">Privacy Policy</a> |
+          <a href="terms&condition.html">Terms and Condition</a> |
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+
+  <script>
+  // === NAV TOGGLE for mobile ===
+  const menuIcon = document.querySelector('.menu-icon');
+  const nav = document.querySelector('nav');
+  menuIcon.addEventListener('click', () => {
+    nav.classList.toggle('open');
+  });
+
+  // === HOVER EFFECTS ===
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transform = 'translateY(-8px) scale(1.02)';
+      card.style.transition = 'transform 0.3s ease';
+      card.style.boxShadow = '0 20px 30px rgba(0,0,0,0.1)';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.boxShadow = '';
+    });
+  });
+
+  document.querySelectorAll('.btn, .btn-primary, .btn-secondary, .btn-blue, .btn-outline').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.style.transform = 'translateY(-3px)';
+      btn.style.boxShadow = '0 8px 15px rgba(0,0,0,0.15)';
+      btn.style.transition = 'all 0.2s ease';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+      btn.style.boxShadow = '';
+    });
+  });
+
+  // === BACKGROUND SHAKE ON SCROLL ===
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const st = window.scrollY;
+        const strength = 0.5; // intensity of shake
+        document.body.style.backgroundPosition = `calc(50% + ${(st * strength) % 10 - 5}px) calc(50% + ${(st * strength / 2) % 10 - 5}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // === SMOOTH SCROLL for anchor links ===
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+      }
+    });
+  });
+</script>
+<script>
+  document.addEventListener('mousemove', (e) => {
+    document.body.style.setProperty('--mouse-x', `${e.clientX}px`);
+    document.body.style.setProperty('--mouse-y', `${e.clientY}px`);
+  });
+</script>
+</body>
+</html>
